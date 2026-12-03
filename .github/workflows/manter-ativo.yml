@@ -1,0 +1,15 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: '0 12 */3 * *'   # a cada 3 dias, ao meio-dia (UTC)
+  workflow_dispatch:          # permite rodar na hora, pelo botão
+
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta simples ao banco (só leitura)
+        run: |
+          curl -sf "https://obycbtgsxcugeiyygxnj.supabase.co/rest/v1/restaurantes?select=id&limit=1" \
+            -H "apikey: sb_publishable_HX4YCZv5bTUcusMN5djr2w_7WllWMjI"
